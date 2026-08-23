@@ -1,0 +1,21 @@
+{
+  "name": "web",
+  "description": "ShipCalm hello-world web service — the app's default service, served on the vanity hostname shipcalm.marvinos.app.",
+  "kind": "web",
+  "hostingModel": "owner",
+  "default": true,
+  "build": {
+    "command": "npm ci --omit=dev || npm install --omit=dev"
+  },
+  "start": {
+    "command": "node server.js",
+    "port": 8080,
+    "healthcheck": {
+      "path": "/health"
+    }
+  },
+  "auth": {
+    "default": "authenticated",
+    "publicPaths": ["/health"]
+  }
+}
